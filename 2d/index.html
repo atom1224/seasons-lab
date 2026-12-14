@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한국의 여름은 왜 더 덥고 낮도 더 길까요? · 계절 실험실</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;word-break:keep-all}
+.app{--gold:#ffcf70;--muted:#bfcee2;--line:#354861;--warm:#ffaf75;--cold:#88d6ff;--mint:#66ffcf;color:#f6f9ff;background:radial-gradient(ellipse 900px 670px at 25% 0,#18335a,transparent),#091426;padding:clamp(16px,3.3vw,46px);border-radius:13px;letter-spacing:-.035em}
+main{max-width:1040px;margin:auto}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.3;text-wrap:balance}
+h1{font-size:clamp(25px,5.6vw,46px);letter-spacing:-.06em;margin:16px 0}
+h1 em{color:var(--gold);font-style:normal}
+h2{font-size:clamp(21px,3.3vw,30px);letter-spacing:-.05em}
+h3{font-size:clamp(17px,2vw,21px)}
+p{color:var(--muted);text-wrap:pretty}
+strong{color:var(--gold)}
+svg{display:block;max-width:100%;margin:auto}
+button,input{font:inherit;letter-spacing:inherit;cursor:pointer;min-height:44px;min-width:44px}
+button{color:inherit;font-weight:700;border:1px solid #536682;background:#1c304c;border-radius:12px;padding:8px 14px}
+button:hover{background:#2a4264}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.brand,.row,.controls,.legend,.presets,.scale,.intro{display:flex;align-items:center}
+.brand,.row,.scale{justify-content:space-between}
+.brand{padding-bottom:13px;border-bottom:1px solid var(--line);font-weight:700}
+.brand span:first-child,.controls button,.legend span{display:inline-flex;align-items:center;gap:8px}
+small,.scale,.brand span+span{font-size:14px;color:var(--muted);font-weight:500}
+.intro{padding:16px 0 26px;gap:24px}
+.intro>div,.intro>figure{flex:1}
+.intro p{font-size:clamp(16px,1.7vw,19px)}
+.orbit{display:grid;grid-template-columns:1fr 32% 1fr;align-items:center;text-align:center;position:relative}
+.orbit b{display:block;font-size:18px}
+.orbit div{font-size:clamp(14px,1.4vw,16px);font-variant-numeric:tabular-nums}
+.orbit svg{width:100%}
+.cold{color:var(--cold)}
+.warm{color:var(--warm)}
+.intro figcaption{text-align:center;color:var(--muted);margin-top:6px}
+#compare{padding-top:24px;border-top:1px solid var(--line)}
+.lead{margin:10px 0 16px}
+.controls,.legend,.presets{justify-content:center;gap:10px;flex-wrap:wrap}
+.controls{margin-bottom:16px}
+.track{display:block;background:#50617c;width:36px;border-radius:24px;padding:3px}
+.track:before{content:"";display:block;width:16px;height:16px;border-radius:50%;background:white}
+[aria-checked=true] .track{background:var(--gold)}
+[aria-checked=true] .track:before{background:#0b192d;margin-left:auto}
+.play:before{content:"";border:7px solid transparent;border-left:10px solid var(--gold);border-right:0}
+.play.running:before{border:0;border-left:4px solid var(--gold);border-right:4px solid var(--gold);width:4px;height:13px}
+.board{position:relative;border-radius:18px;background:linear-gradient(90deg,#241f29,#1c2233 50%,#10233d 50%,#122b43);border:1px solid #36475d;overflow:hidden;text-align:center}
+.board:before{content:"";position:absolute;left:50%;width:1px;height:100%;background:#ffffff21}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pair>div{min-width:0}
+.head>div{padding:12px 0 9px;border-top:3px solid}
+.head b{font-size:clamp(20px,2.6vw,27px);display:block}
+.head span{font-size:clamp(14px,1.6vw,17px);color:#edf4ff}
+.board h3{position:relative;display:flex;align-items:center;background:#0c192c;gap:14px;padding:7px 0}
+.board h3:after,.board h3:before{content:"";height:1px;background:var(--line);flex:1}
+#panel h3:last-of-type{gap:8px;padding:4px 0}
+#panel button{font-size:16px;display:inline-flex;align-items:center;gap:7px;padding:6px 9px}
+.clock{font-size:16px;color:var(--gold);font-variant-numeric:tabular-nums}
+.clock:empty{display:none}
+#lab .clock{flex-basis:100%;text-align:center}
+.art svg{width:100%;max-width:300px}
+.art.ring svg{max-width:205px;width:76%}
+.value{font-size:clamp(19px,2.7vw,28px);font-weight:750;line-height:1.3;font-variant-numeric:tabular-nums}
+.direction{font-size:clamp(16px,2.1vw,20px);font-weight:700}
+.pair figure{padding:3px 0 12px}
+.legend{font-size:14px;color:#dce8ff;gap:16px;margin:12px 0 6px}
+.legend i{display:block;width:11px;height:11px;border-radius:50%;background:var(--gold)}
+.legend .kr{background:var(--mint);box-shadow:0 0 0 2px #275765}
+.legend .night{background:#34486f;border:1px solid #91a9cb}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0 30px}
+.explain p{margin-top:6px}
+#lab{background:#10223b;border-radius:18px;padding:clamp(14px,3vw,30px);border:1px solid var(--line)}
+#lab p{margin-top:8px}
+.presets{margin:16px 0}
+.presets button{flex:1;padding:8px 2px;max-width:144px}
+.presets button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#14213a}
+input{margin:0;width:100%;accent-color:var(--gold);display:block}
+.scale{margin-top:-5px}
+output{display:block;text-align:center;color:var(--gold);font-size:22px;font-weight:750}
+.labart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;text-align:center;margin-top:14px}
+.labart span{display:block;color:var(--muted);font-size:16px}
+.labart .value{font-size:clamp(16px,2.3vw,22px)}
+.labart .ring svg{max-width:184px}
+#lab .controls{margin:20px 0 0}
+footer{padding:30px 0 10px;text-align:center;text-wrap:balance}
+footer p{margin-bottom:12px;font-size:18px}
+footer h2{font-size:clamp(20px,2.7vw,27px);max-width:690px;margin:auto;line-height:1.5}
+@media(min-width:760px){
+#compare>.row>div:first-child{max-width:58%}
+.board .pair:not(.head) figure{display:flex;align-items:center;justify-content:center;gap:4%;padding:6px 3%}
+.board .art{width:56%}
+.board .ring{width:47%}
+.board figcaption{flex:1}
+.head b{display:inline;margin-right:12px}
+.head>div{padding:14px}
+}
+@media(max-width:759px){
+.intro,.row{display:block}
+.intro{padding:0 0 20px}
+.intro figure{max-width:440px;margin:14px auto 0}
+h1{font-size:clamp(24px,7.1vw,38px)}
+.explain{grid-template-columns:1fr;gap:16px}
+.labart{grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:-12px}
+.labart figure:last-child{grid-column:span 2;display:flex;align-items:center;justify-content:center;gap:6%;margin-top:6px}
+.labart figure:last-child .art{width:44%}
+.labart .ring svg{width:100%}
+.controls{gap:6px}
+.controls button{padding:8px 10px}
+.row .controls{justify-content:space-between;max-width:360px}
+}
+@media(max-width:365px){
+.controls button{padding:8px 7px;gap:5px}
+#lab{margin-inline:-8px}
+.orbit{grid-template-columns:1fr 29% 1fr}
+.head span{font-size:13px}
+}
+</style>
+<script async src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+</head>
+<body>
+<div class="app">
+<main>
+<header class="brand"><span><svg width="32" height="26" aria-hidden="true" viewBox="0 0 32 26" fill="none" stroke="#ffcf70" stroke-width="2" stroke-linecap="round"><path d="M1 20H31M8 24H24M6 20A10 10 0 0 1 26 20" fill="#ffcf70"/><path d="M16 2V6M4 7L7 10M28 7L25 10M1 14L3 15M31 14L29 15"/></svg>계절 실험실</span><span>서울 기준 · 북위 37.57도</span></header>
+<section class="intro" id="intro">
+<div><h1>한국의 여름은 왜 <em>더 덥고</em><br><em>낮도 더 길까요?</em></h1>
+<p>태양에 더 가까워져서일까요? 지구는 <strong>한겨울에 오히려 더 가까워요.</strong> 같은 12월에 한국은 한겨울이지만 호주는 한여름이에요.</p></div>
+<figure>
+<div class="orbit">
+<div><b class="cold">1월 초</b>1억 4,710만 km<br>가장 가까워요</div>
+<svg viewBox="0 0 174 164" role="img" aria-label="위에서 본 지구의 길은 거의 원이에요. 태양은 가운데에서 1월 쪽으로 조금 치우쳐 있어요.">
+<defs>
+<radialGradient id="halo"><stop stop-color="#ffbd4b" stop-opacity=".66"/><stop offset="1" stop-color="#ff9d40" stop-opacity="0"/></radialGradient>
+<radialGradient id="sun" cx=".35" cy=".28" r=".75"><stop stop-color="#fffdd1"/><stop offset=".55" stop-color="#ffdf70"/><stop offset="1" stop-color="#ff9d31"/></radialGradient>
+<g id="planet"><circle r="11" fill="#64bdf4"/><path fill="#90e4bf" d="M-9 -5Q-5 -11 1 -10L5 -5L0 -1L-2 5L-5 2L-5 -2ZM5 3L10 1Q9 7 4 9L2 6Z"/><path d="M0 -11A11 11 0 0 0 0 11" fill="#152c59" opacity=".82"/><circle r="11" fill="none" stroke="#9addff"/></g>
+</defs>
+<ellipse cx="87" cy="82" rx="70" ry="69.99" stroke="#96b2d3" stroke-width="1.6" fill="none"/>
+<path d="M17 82H157" stroke="#ffcf70" stroke-dasharray="4 4" stroke-width="2"/>
+<circle cx="85.83" cy="82" r="56" fill="url(#halo)"/><circle cx="85.83" cy="82" r="21" fill="url(#sun)"/>
+<use href="#planet" transform="translate(17 82)"/><use href="#planet" transform="translate(157 82) scale(-1 1)"/>
+</svg>
+<div><b class="warm">7월 초</b>1억 5,210만 km<br>가장 멀어요</div>
+</div>
+<figcaption>거리 차이는 약 <strong>500만 km</strong>로 3%쯤이에요.</figcaption>
+</figure></section>
+<section id="compare">
+<div class="row"><div><h2 id="axisTitle">지구가 <strong>23.4도</strong> 기울어져 있어요</h2>
+<p class="lead" id="axisText"></p></div>
+<div class="controls"><button class="switch" role="switch" aria-label="자전축 기울기" aria-checked="true"><i class="track"></i><span>기울기 켬</span></button><div class="legend"><span><i class="kr"></i>한국</span><span><i></i>낮</span><span><i class="night"></i>밤</span></div></div></div>
+<div id="panel" class="board">
+<div class="pair head"><div class="warm"><b>여름</b><span>하지 · 6월 21일쯤</span></div><div class="cold"><b>겨울</b><span>동지 · 12월 21일쯤</span></div></div>
+<h3>북반구는 어디로 기울까요?</h3><div class="pair" id="earth"></div>
+<h3>한낮에 해가 얼마나 높을까요?</h3><div class="pair" id="sky"></div>
+<h3>낮의 길이 <span class="clock"></span><button class="play">하루 보기</button></h3><div class="pair" id="ring"></div>
+</div>
+<p style="margin-top:14px">두 그림 모두 햇빛이 왼쪽에서 오게 돌려 봤어요. 지구 위의 노란 실선과 점선은 한국이 하루 동안 지나는 길이에요. 고리는 그 길을 위에서 본 모습이에요. 두 계절을 비교하려고 한낮을 12시로 맞췄어요.</p>
+<div class="explain" aria-live="polite" id="notes"></div>
+</section>
+<section id="lab">
+<h2>날짜를 바꿔 보세요</h2>
+<p>손잡이를 움직여 해의 높이와 나무 그림자를 살펴보세요. 기울기를 끄면 어떻게 될까요?</p>
+<div class="presets"><button data-day="80">봄<br>춘분</button><button data-day="172">여름<br>하지</button><button data-day="266">가을<br>추분</button><button data-day="355">겨울<br>동지</button></div>
+<output for="date" id="chosen"></output>
+<input type="range" min="1" max="365" value="172" aria-label="날짜" id="date">
+<div class="scale" aria-hidden="true"><span>1월</span><span>4월</span><span>7월</span><span>10월</span><span>12월</span></div>
+<div class="labart" id="live"></div>
+<div class="controls"><button class="switch" role="switch" aria-label="자전축 기울기" aria-checked="true"><i class="track"></i><span>기울기 켬</span></button><button class="play">하루 보기</button><span class="clock"></span></div>
+<p id="feedback" aria-live="polite"></p>
+</section>
+<footer><p>실제 지구에서 같은 땅이 하루 동안 받는 햇빛은 동지에 <strong>하지의 약 3분의 1</strong>이에요.</p>
+<h2>여름이 더운 건 태양에 가까워서가 아니라, 지구가 기울어져서 <strong>해가 높이 뜨고 오래 떠 있기 때문</strong>이에요.</h2></footer>
+</main>
+</div>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), all=s=>document.querySelectorAll(s)
+const {PI,sin,cos,asin,acos,tan,round,floor,abs}=Math, rad=PI/180, lat=37.57*rad
+const gold='#ffcf70', mint='#66ffcf'
+const motion=matchMedia('(prefers-reduced-motion: reduce)')
+let on=true, state={tilt:23.44,day:172,hour:12}, change, play
+function model(day){
+  // Same quarter-year interpolation and horizon correction as the 3D exhibit.
+  const stops=[-10,80,172,266,355,445], j=stops.findIndex(n=>n>day)
+  const a=(j-3+(day-stops[j-1])/(stops[j]-stops[j-1]))*PI/2
+  const delta=asin(sin(state.tilt*rad)*cos(a)), height=PI/2-lat+delta
+  const h=acos((sin(-.833*rad)-sin(lat)*sin(delta))/(cos(lat)*cos(delta)))
+  const minutes=round(1440*h/PI)
+  return {delta,height,minutes,angle:round(height/rad)+'도',time:floor(minutes/60)+'시간 '+minutes%60+'분',
+    direction:abs(delta)<1e-7?'똑바로':delta>0?'태양 쪽으로':'태양 반대쪽으로'}
+}
+function svg(box,label,content){
+  return `<svg role="img" aria-label="${label}" viewBox="${box}">${content}</svg>`
+}
+function line(x,y,X,Y,color,width=2,attrs=''){
+  return `<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${color}" stroke-width="${width}" ${attrs}/>`
+}
+function circle(x,y,r,c,attrs=''){
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${attrs}/>`
+}
+function rays(){
+  return [-36,-12,12,36].map(y=>`<path d="M-112 ${y}h40m-8 -5 8 5-8 5" fill="none" stroke="${gold}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`).join('')
+}
+function globe(m,id){
+  const d=m.delta/rad, r=60, y=-r*sin(lat), w=r*cos(lat)
+  // Side projection of the visible half of the parallel. The ring preserves elapsed time.
+  const edge=-y*tan(m.delta)-r*sin(-.833*rad)/cos(m.delta)
+  const x=-.74*w
+  return svg('0 0 220 162',`왼쪽에서 햇빛이 와요. 북반구는 ${m.direction} 서 있어요. 초록 점은 한국이에요.`,`
+  <defs>
+   <clipPath id="disk${id}"><circle r="60"/></clipPath>
+   <radialGradient id="sea${id}" cx=".19" cy=".36" r=".86"><stop stop-color="#92daff"/><stop offset=".5" stop-color="#4289ce"/><stop offset="1" stop-color="#1c3f79"/></radialGradient>
+   <linearGradient id="dark${id}"><stop stop-color="#081738" stop-opacity=".69"/><stop offset=".86" stop-color="#04132d" stop-opacity=".91"/><stop offset="1" stop-color="#20427d" stop-opacity=".8"/></linearGradient>
+  </defs>
+  <g transform="translate(120 81)">
+   ${rays()}
+   ${line(0,-75,0,75,'#acc1d9',1.5,'stroke-dasharray="4 4"')}
+   ${circle(0,0,60,'url(#sea'+id+')')}
+   <g clip-path="url(#disk${id})">
+    <g transform="rotate(${-d})">
+     <g fill="#8dd9be">
+      <path d="M-71 -41L-48 -61 -13 -65 24 -58 22 -51 7 -49 13 -45 5 -41 -3 -43 -8 -50 -17 -46 -11 -43 -17 -40 -21 -43 -28 -41 -33 -37 -30 -34 -33 -32 -36 -37 -42 -34 -37 -31 -40 -25 -46 -21 -44 -17 -47 -14 -53 -21 -56 -16 -61 -28Z"/>
+      <path d="M-28 -31L-19 -36 -17 -39 -16 -34 -21 -31 -26 -29ZM-43 -13L-40 -17 -39 -10 -42 -6ZM-52 2L-39 4 -34 7 -41 8ZM-50 -5L-45 -6 -44 2 -49 1ZM-32 1L-20 3 -16 9 -26 7Z"/>
+      <path d="M-51 22L-46 16 -40 15 -35 10 -29 13 -26 17 -22 11 -16 23 -20 32 -28 36 -32 30 -44 30 -49 33ZM-14 39L-6 34 -6 38 -15 43Z"/>
+      <path d="M42 -56L31 -50 37 -42 29 -37 37 -37 43 -30 45 -21 53 -14 51 -7 57 0 51 8 44 11 41 21 45 26 43 39 49 33 68 10 67 -34ZM-40 53L-4 50 14 54 38 51 23 63 -29 63Z"/>
+     </g>
+     <g fill="none" stroke="#daefff" stroke-width="1" opacity=".4">
+      <ellipse rx="32" ry="60"/><path d="M-60 0H60M-60 36H60M0 -60V60"/>
+     </g>
+    </g>
+    <path d="M0 -60H60V60H0Z" fill="url(#dark${id})"/>
+    <g transform="rotate(${-d})">
+     ${line(-w,y,w,y,'#0d2243',5)}
+     ${line(-w,y,edge,y,gold,3,'class="dayline"')}
+     ${line(edge,y,w,y,'#a4bde9',2.5,'stroke-dasharray="4 3" class="nightline"')}
+     ${circle(x,y,7,'#091c32')}${circle(x,y,4.6,mint,'stroke="#efffff" stroke-width="1.4"')}
+    </g>
+   </g>
+   ${circle(0,0,60,'none','stroke="#b8e5ff" stroke-width="1.5"')}
+   <g transform="rotate(${-d})">
+    ${line(0,76,0,-76,'#fff',2.7,'class="axis" stroke-linecap="round"')}
+    <path fill="white" d="M0 -80L-5 -69H5Z"/>
+   </g>
+  </g>`)
+}
+function sky(m,id){
+  const a=m.height, s=sin(a), c=cos(a), x=100, y=115
+  const sx=x-94*c, sy=y-94*s, w=17/s, shadow=32/tan(a)
+  const beam=[-1,1].map(k=>[sx+k*17*s,sy-k*17*c])
+  return svg('0 0 220 137',`한낮 해 높이 ${m.angle}. 나무 높이의 ${(shadow/32).toFixed(2)}배 길이로 그림자가 생겨요.`,`
+    <defs>
+     <linearGradient id="beam${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffdc6c" stop-opacity=".16"/><stop offset="1" stop-color="#ffca53" stop-opacity=".65"/></linearGradient>
+    </defs>
+    <path d="M0 96L23 88 40 93 61 86 78 91 107 81 139 91 168 70 193 83 220 77V115H0Z" fill="#557496" opacity=".36"/>
+    <path d="M0 103Q41 87 98 103T220 95V115H0Z" fill="#547796" opacity=".63"/>
+    <path d="M0 115H220V123H0Z" fill="#a9c0d2"/>
+    ${line(0,y,220,y,'#d9ecfd',2,'class="ground"')}
+    <polygon class="beam" points="${beam[0]} ${beam[1]} ${x+w},115 ${x-w},115" fill="url(#beam${id})"/>
+    ${[-1,1].map((k,i)=>line(...beam[i],x+k*w,y,'#ffda79',1.4)).join('')}
+    ${line(sx,sy,x,y,'#fff5be',1.5,'class="ray" stroke-dasharray="5 3"')}
+    <path d="M${x-23} 115A23 23 0 0 1 ${x-23*c} ${115-23*s}" fill="none" stroke="white" stroke-width="2"/>
+    ${circle(sx,sy,30,'url(#halo)')}${circle(sx,sy,12,'url(#sun)','class="noon"')}
+    ${line(x-w,y,x+w,y,'#ffdf77',5,'class="foot"')}
+    <path d="M${x-w} 125v6H${x+w}v-6" stroke="${gold}" stroke-width="2" fill="none"/>
+    ${line(145,y+2,145+shadow,y+2,'#070e1e',6,'class="shadow"')}
+    <path d="M145 115V83" stroke="#fff1ca" stroke-width="3"/>
+    <path d="M145 83L136 98H140L132 109H158L150 98H154Z" fill="#d7eaf6"/>
+    <path d="M145 83L154 98H150L158 109H145Z" fill="#80a9ca"/>`)
+}
+function ring(m){
+  const half=m.minutes*PI/1440, arc=m.minutes/1440*2*PI*64
+  const hour=(state.hour-12)*PI/12, progress=hour/half
+  const peak=40*m.height/(PI/2), py=94-peak*(1-progress*progress)
+  const at=t=>[90+64*sin(t),80-64*cos(t)]
+  return svg('0 0 180 160',`한국이 하루 동안 지나는 길이에요. 노란 구간이 낮 ${m.time}이에요.`,`
+    ${circle(90,80,64,'#0a1831','stroke="#425984" stroke-width="15"')}
+    ${circle(90,80,64,'none',`class="dayarc" transform="rotate(${-90-half/rad} 90 80)" stroke="${gold}" stroke-width="15" stroke-dasharray="${arc} ${2*PI*64}"`)}
+    ${Array.from({length:24},(_,i)=>`<path transform="rotate(${i*15} 90 80)" d="M90 9V${i%6?13:18}" stroke="#08162c" stroke-width="2" opacity=".56"/>`).join('')}
+    ${[-half,half].map(t=>circle(...at(t),4,'#fffbe7')).join('')}
+    ${circle(...at(hour),8,mint,'stroke="#071732" stroke-width="3"')}
+    <path d="M50 94Q90 ${94-2*peak} 130 94" fill="none" stroke="#ffe9ae" stroke-width="2" stroke-dasharray="4 4"/>
+    ${line(46,94,134,94,'#869ec7',2)}
+    ${abs(progress)<=1?circle(90+40*progress,py,10,'url(#sun)','class="moving"'):'<path d="M91 54a14 14 0 1 0 12 18A16 16 0 0 1 91 54" fill="#dfedff"/>'}
+    <path d="M74 104H106M81 111H99" stroke="#425984" stroke-width="2.5"/>`)
+}
+
+const charts=[
+  ['earth',globe,'북반구','direction'],
+  ['sky',sky,'한낮 해 높이','angle'],
+  ['ring',ring,'낮의 길이','time']
+]
+for(const [name,draw,title,key] of charts){
+  for(const col of ['jun','dec','lab']){
+    const label=col==='lab'?`<span>${title}</span>`:''
+    $(col==='lab'?'live':name).insertAdjacentHTML('beforeend',
+      `<figure><div class="art ${name}" id="${col+name}"></div><figcaption>${label}<div class="${key==='direction'?'direction':'value'}" id="${col+key}"></div></figcaption></figure>`)
+  }
+}
+function render(onlyRing=false){
+  const time=round(state.hour*60)
+  all('.clock').forEach(el=>el.textContent=play||state.hour!==12?floor(time/60)+':'+String(time%60).padStart(2,'0'):'')
+  for(const [col,day] of [['jun',172],['dec',355],['lab',state.day]]){
+    const m=model(day)
+    for(const [name,draw,title,key] of charts){
+      if(onlyRing&&name!=='ring')continue
+      $(col+name).innerHTML=draw(m,col)
+      $(col+key).textContent=m[key]
+    }
+  }
+}
+function explain(){
+  $('axisTitle').innerHTML=on?'지구가 <strong>23.4도</strong> 기울어져 있어요':'지구를 <strong>똑바로</strong> 세웠어요'
+  $('axisText').textContent=on?'지구가 태양 둘레를 돌아도 자전축(흰 화살표)은 늘 같은 쪽을 가리켜요. 그래서 한국이 있는 북반구가 6월엔 태양 쪽으로, 12월엔 반대쪽으로 기울어요.':'자전축은 지구가 도는 중심선이에요. 이 선을 똑바로 세우면 북반구는 6월에도 12월에도 태양 쪽으로 기울지 않아요.'
+  $('notes').innerHTML=on?
+   `<div><h3>해가 높으면 <strong>빛이 모여요</strong></h3><p>노란 괄호를 보세요. 같은 굵기의 햇빛이 겨울엔 두 배 넓게 퍼져요. 같은 땅이 한낮에 받는 햇빛은 여름의 절반쯤이에요.</p></div>
+   <div><h3>여름엔 낮이 <strong>5시간 12분 더 길어요</strong></h3><p>지구가 한 바퀴 도는 동안 한국이 햇빛 속에 더 오래 머물러요. 해가 일찍 뜨고 늦게 져요.</p></div>`:
+   `<div><h3>해 높이가 <strong>52도</strong>로 같아져요</h3><p>같은 굵기의 햇빛이 덮는 땅의 넓이도 같아요.</p></div>
+   <div><h3>낮도 늘 <strong>약 12시간</strong>이에요</h3><p>기울기가 없으면 지금처럼 뚜렷한 계절 차이가 사라져요.</p></div>`
+  $('feedback').textContent=on?'기울기를 끄면 위의 여름과 겨울 그림도 함께 바뀌어요.':'지금은 지구가 똑바로 서 있어요. 날짜를 바꿔도 해 높이는 52도, 낮은 약 12시간이에요.'
+  all('.switch').forEach(b=>{
+    b.setAttribute('aria-checked',on)
+    b.lastElementChild.textContent=on?'기울기 켬':'기울기 끔'
+  })
+}
+function setDate(){
+  const day=+$('date').value, d=new Date(2025,0,day), text=(d.getMonth()+1)+'월 '+d.getDate()+'일'
+  $('chosen').value=text
+  $('date').setAttribute('aria-valuetext',text)
+  all('[data-day]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.day===day))
+}
+function stop(){
+  play?.kill()
+  play=null
+  state.hour=12
+  all('.play').forEach(b=>{
+    b.textContent='하루 보기'
+    b.classList.remove('running')
+  })
+  render(true)
+}
+function update(animate){
+  change?.kill()
+  if(play||state.hour!==12)stop()
+  const target={tilt:on?23.44:0,day:+$('date').value}
+  if(animate&&window.gsap&&!motion.matches){
+    change=gsap.to(state,{...target,duration:.65,ease:'power2.inOut',onUpdate:()=>render()})
+  }else{
+    Object.assign(state,target)
+    render()
+  }
+}
+all('.switch').forEach(b=>b.onclick=()=>{on=!on;explain();update(true)})
+$('date').oninput=()=>{setDate();update(false)}
+all('[data-day]').forEach(b=>b.onclick=()=>{
+  $('date').value=b.dataset.day
+  setDate()
+  update(true)
+})
+all('.play').forEach(b=>b.onclick=()=>{
+  if(play){stop();return}
+  if(!window.gsap||motion.matches){
+    state.hour=(state.hour+6)%24
+    all('.play').forEach(btn=>btn.textContent=state.hour===12?'하루 보기':'6시간 뒤')
+    render(true)
+    return
+  }
+  all('.play').forEach(btn=>{
+    btn.textContent='멈추기'
+    btn.classList.add('running')
+  })
+  state.hour=0
+  play=gsap.to(state,{hour:24,duration:7,ease:'none',onUpdate:()=>render(true),onComplete:stop})
+})
+motion.addEventListener('change',()=>update(false))
+setDate()
+explain()
+render()
+</script>
+</body>
+</html>
